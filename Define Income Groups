@@ -1,0 +1,28 @@
+gen faminc_mid = .
+replace faminc_mid = 2500 if faminc == 100
+replace faminc_mid = 6250 if faminc == 210
+replace faminc_mid = 8750 if faminc == 300
+replace faminc_mid = 11250 if faminc == 430
+replace faminc_mid = 13750 if faminc == 470
+replace faminc_mid = 17500 if faminc == 500
+replace faminc_mid = 22500 if faminc == 600
+replace faminc_mid = 27500 if faminc == 710
+replace faminc_mid = 32500 if faminc == 720
+replace faminc_mid = 37500 if faminc == 730
+replace faminc_mid = 45000 if faminc == 740
+replace faminc_mid = 55000 if faminc == 820
+replace faminc_mid = 67500 if faminc == 830
+replace faminc_mid = 75000 if faminc == 840
+replace faminc_mid = 87500 if faminc == 841
+replace faminc_mid = 125000 if faminc == 842
+replace faminc_mid = 150000 if faminc == 843
+
+gen real_faminc_mid = (cpi_2024/cpi)
+xtile real_faminc_quintile = real_faminc_mid, nq(3)
+centile real_faminc_mid, centile(20 80 100)
+
+gen income_group = 1 if real_faminc_mid <= r(c_1)
+replace income_group = 2 if real_faminc_mid > r(c_1) & real_faminc_mid <= r(c_2)
+replace income_group = 3 if real_faminc_mid > r(c_2)
+label define inc_labels 1 "Low" 2 "Middle" 3 "High"
+label values income_group inc_labels
