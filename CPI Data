@@ -1,0 +1,28 @@
+gen cpi = .
+replace cpi = 172.2 if year == 2000
+replace cpi = 177.1 if year == 2001
+replace cpi = 179.9 if year == 2002
+replace cpi = 184.0 if year == 2003
+replace cpi = 188.9 if year == 2004
+replace cpi = 195.3 if year == 2005
+replace cpi = 201.6 if year == 2006
+replace cpi = 207.342 if year == 2007
+replace cpi = 215.303   if year == 2008
+replace cpi = 214.537 if year == 2009
+replace cpi = 218.056 if year == 2010
+replace cpi = 224.939 if year == 2011
+replace cpi = 229.594 if year == 2012
+replace cpi = 232.957 if year == 2013
+replace cpi = 236.265 if year == 2014
+replace cpi = 237.017 if year == 2015
+replace cpi = 240.007 if year == 2016
+replace cpi = 245.120 if year == 2017
+replace cpi = 251.107 if year == 2018
+replace cpi = 255.657 if year == 2019
+replace cpi = 258.811 if year == 2020
+replace cpi = 270.970 if year == 2021
+replace cpi = 292.655 if year == 2022
+replace cpi = 304.702 if year == 2023
+replace cpi = 313.689  if year == 2024
+
+gen cpi_2024 = 313.689
