@@ -1,0 +1,48 @@
+gen collegeage = (age >= 18 & age <= 23)
+egen has_collegeage = max(collegeage), by(serial year)
+keep if has_collegeage
+gen kids = (relate == 301 | relate == 701 | relate == 303 | relate == 901 | relate == 1242)
+gen adult = (relate == 101 | relate == 201 | relate == 202 | relate == 203 | relate == 501)
+egen sibling_counts5 = total(cond((relate == 301 | relate == 701 | relate == 303 | relate == 901 | relate == 1242) & (age >= 13 & age <= 28), 1, 0)), by(serial year)
+egen sibling_counts3 = total(cond((relate == 301 | relate == 701 | relate == 303 | relate == 901 | relate == 1242) & (age >= 15 & age <= 26), 1, 0)), by(serial year)
+
+
+gen attended_college = ( educ >= 080)
+gen college_attend = ( schlcoll == 3 | schlcoll == 4)
+
+egen family_college_count = sum(attended_college), by(serial)
+egen family_size_c = count(college_attend), by(serial)
+gen family_college_pct = family_college_count / family_size_c
+gen family_college_percent = family_college_pct * 100
+
+replace race = 807 if race == 807 | race == 808 | race == 809 | race == 810 | race == 811 | race == 812 | race == 813 | race == 814 | race == 815 | race == 816 | race == 817 | race == 818 | race == 819 | race == 820 | race == 830
+
+gen parents_marriedpres = (marst == 1 & adult == 1)
+gen parents_marriednotpres = (marst == 2 & adult == 1)
+gen parents_separated = (marst == 3 & adult == 1)
+gen parents_divorced = (marst == 4 & adult == 1)
+gen parents_widowed = (marst == 5 & adult == 1)
+gen parents_nevermarried = (marst == 6 & adult == 1)
+
+
+egen family_marriedpres_and_parent = max(parents_marriedpres), by(serial)
+egen family_marriednotpres_and_parent = max(parents_marriednotpres ), by(serial)
+egen family_separated_and_parent = max(parents_separated), by(serial)
+egen family_divorced_and_parent = max(parents_divorced), by(serial)
+egen family_widowed_and_parent = max(parents_widowed), by(serial)
+egen family_nevermarried_and_parent = max(parents_nevermarried), by(serial)
+
+gen child_of_marriedpres = family_marriedpres_and_parent * kids
+gen child_of_marriednotpres = family_marriednotpres_and_parent * kids
+gen child_of_separated = family_separated_and_parent * kids
+gen child_of_divorced = family_divorced_and_parent * kids
+gen child_of_widowed = family_widowed_and_parent * kids
+gen child_of_nevermarried = family_nevermarried_and_parent * kids
+
+drop if faminc == 999
+drop if faminc == 997
+drop if faminc == 996
+drop if collegeage == 0
+
+logit college_attend child_of_marriedpres child_of_marriednotpres child_of_separated child_of_divorced child_of_widowed famsize sibling_counts3 sibling_counts5  i.citizen i.race family_college_percent sex i.income_group
+
