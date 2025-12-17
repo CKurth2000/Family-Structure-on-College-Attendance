@@ -26,3 +26,30 @@ replace cpi = 304.702 if year == 2023
 replace cpi = 313.689  if year == 2024
 
 gen cpi_2024 = 313.689
+
+gen cpiAdj = .
+replace cpiAdj = 1.821655052 if year == 2000
+replace cpiAdj = 1.771253529 if year == 2001
+replace cpiAdj = 1.743685381 if year == 2002
+replace cpiAdj = 1.704831522 if year == 2003
+replace cpiAdj = 1.660608788 if year == 2004
+replace cpiAdj = 1.606190476 if year == 2005
+replace cpiAdj = 1.555997024 if year == 2006
+replace cpiAdj = 1.512906213 if year == 2007
+replace cpiAdj = 1.4569653   if year == 2008
+replace cpiAdj = 1.462167365 if year == 2009
+replace cpiAdj = 1.438570826 if year == 2010
+replace cpiAdj = 1.394551412 if year == 2011
+replace cpiAdj = 1.366276993 if year == 2012
+replace cpiAdj = 1.346553227 if year == 2013
+replace cpiAdj = 1.325058293 if year == 2014
+replace cpiAdj = 1.323487345 if year == 2015
+replace cpiAdj = 1.306999379 if year == 2016
+replace cpiAdj = 1.279736456 if year == 2017
+replace cpiAdj = 1.249224434 if year == 2018
+replace cpiAdj = 1.226991633 if year == 2019
+replace cpiAdj = 1.212038901 if year == 2020
+replace cpiAdj = 1.157652139 if year == 2021
+replace cpiAdj = 1.071873025 if year == 2022
+replace cpiAdj = 1.029494391 if year == 2023
+replace cpiAdj = 1          if year == 2024
